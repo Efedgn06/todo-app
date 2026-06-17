@@ -1,0 +1,247 @@
+// ── DEĞİŞKENLER ──────────────────────────────────
+$primary:      var(--primary);
+$text-dark:    var(--text-dark);
+$text-light:   var(--text-light);
+$white:        var(--white);
+$sidebar-bg:   var(--sidebar-bg);
+$sidebar-text: var(--sidebar-text);
+$sidebar-muted:var(--text-muted);
+$radius:       10px;
+
+// ── SIDEBAR ───────────────────────────────────────
+.sidebar {
+  width: 260px;
+  min-height: 100vh;
+  background-color: $sidebar-bg;
+  display: flex;
+  flex-direction: column;
+  padding: 24px 0;
+  position: fixed;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  z-index: 100;
+  /* Sidebar arka plan geçişi 2 saniye */
+  transition: background-color 2s ease;
+}
+
+// ── LOGO & TEMA BÖLÜMÜ ────────────────────────────
+.sidebar-logo-container {
+  padding: 0 24px 24px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  margin-bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.sidebar-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  .logo-ikon { font-size: 1.6rem; }
+
+  .logo-yazi {
+    font-size: 1rem;
+    font-weight: 700;
+    color: $sidebar-text;
+    line-height: 1.3;
+  }
+}
+
+// ── YENİ TEMA SWITCH STİLLERİ (2 SANİYE GEÇİŞ) ────
+.tema-switch-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  background-color: rgba(0, 0, 0, 0.2);
+  border-radius: 20px;
+  width: fit-content;
+
+  .tema-ikon {
+    color: $sidebar-muted;
+    /* İkonların yanma/sönme süresi 2 saniye */
+    transition: color 2s ease;
+    
+    &.aktif {
+      color: #fbbf24;
+    }
+  }
+
+  .tema-switch-btn {
+    width: 44px;
+    height: 24px;
+    border-radius: 12px;
+    background-color: #cbd5e1;
+    border: none;
+    position: relative;
+    cursor: pointer;
+    /* Arka plan renk değişimi 2 saniye */
+    transition: background-color 2s cubic-bezier(0.4, 0, 0.2, 1);
+    padding: 0;
+
+    .switch-top {
+      width: 18px;
+      height: 18px;
+      background-color: #ffffff;
+      border-radius: 50%;
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      /* Topun kayma animasyonu 2 saniye */
+      transition: transform 2s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    }
+
+    &.karanlik {
+      background-color: $primary;
+      
+      .switch-top {
+        transform: translateX(20px);
+      }
+    }
+  }
+}
+
+// ── NAV ───────────────────────────────────────────
+.sidebar-nav {
+  flex: 1;
+
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 0 12px;
+  }
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    border-radius: $radius;
+    cursor: pointer;
+    color: $sidebar-muted;
+    transition: background-color 0.2s, color 0.2s;
+
+    &:hover {
+      background-color: var(--sidebar-hover);
+      color: $sidebar-text;
+    }
+
+    &.aktif {
+      background-color: $primary;
+      color: #ffffff;
+
+      .menu-sayi {
+        background-color: rgba(255,255,255,0.2);
+        color: #ffffff;
+      }
+    }
+  }
+}
+
+// ── MENÜ ELEMANLARI ───────────────────────────────
+.menu-ikon {
+  font-size: 1.1rem;
+  width: 24px;
+  text-align: center;
+}
+
+.menu-label {
+  flex: 1;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.menu-sayi {
+  background-color: rgba(255,255,255,0.1);
+  color: $sidebar-muted;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 20px;
+  min-width: 24px;
+  text-align: center;
+}
+
+// ── MOBİL ─────────────────────────────────────────
+@media (max-width: 768px) {
+  .sidebar {
+    width: 100%;
+    min-height: auto;
+    position: relative;
+    flex-direction: row;
+    flex-wrap: wrap;
+    padding: 12px;
+  }
+
+  .sidebar-logo-container {
+    padding: 0 12px 12px;
+    width: 100%;
+    border-bottom: none;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .sidebar-nav ul {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+  // ── SÜRÜKLE BIRAK (DRAG & DROP) STİLLERİ ──────────
+.sidebar-nav li[cdkDrag] {
+  cursor: grab;
+  
+  &:active {
+    cursor: grabbing;
+  }
+}
+
+/* Sürüklenen eleman farenin ucundayken alacağı stil */
+.cdk-drag-preview {
+  box-sizing: border-box;
+  border-radius: $radius;
+  box-shadow: 0 5px 5px -3px rgba(0, 0, 0, 0.2),
+              0 8px 10px 1px rgba(0, 0, 0, 0.14),
+              0 3px 14px 2px rgba(0, 0, 0, 0.12);
+  background-color: var(--sidebar-bg) !important;
+  color: var(--sidebar-text) !important;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  list-style: none;
+  border: 1px solid rgba(255,255,255,0.1);
+
+  .menu-sayi {
+    background-color: rgba(255,255,255,0.1);
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 20px;
+    min-width: 24px;
+    text-align: center;
+  }
+}
+
+/* Eleman sürüklendiğinde arkasında kalan boşluğun stili */
+.cdk-drag-placeholder {
+  opacity: 0;
+}
+
+/* Bırakıldığında yerine kayarak oturması için animasyon */
+.cdk-drag-animating {
+  transition: transform 250ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+.sidebar-nav ul.cdk-drop-list-dragging li:not(.cdk-drag-placeholder) {
+  transition: transform 250ms cubic-bezier(0, 0, 0.2, 1);
+}
+}

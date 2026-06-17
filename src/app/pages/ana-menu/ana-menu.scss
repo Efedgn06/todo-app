@@ -1,0 +1,133 @@
+// ── DEĞİŞKENLER ──────────────────────────────────
+$primary:      var(--primary);
+$primary-dark: var(--primary-dark);
+$text-dark:    var(--text-dark);
+$text-light:   var(--text-light);
+$bg:           var(--bg);
+$white:        var(--white);
+$radius:       16px;
+$shadow:       var(--shadow);
+
+// ── SAYFA ─────────────────────────────────────────
+.ana-menu {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background-color: $bg;
+}
+
+// ── KART ──────────────────────────────────────────
+.kart {
+  background: $white;
+  border-radius: $radius;
+  box-shadow: $shadow;
+  padding: 60px 80px;
+  text-align: center;
+  max-width: 480px;
+  width: 100%;
+
+  h1 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: $text-dark;
+    margin-bottom: 16px;
+  }
+
+  p {
+    font-size: 1.1rem;
+    color: $text-light;
+    margin-bottom: 40px;
+    line-height: 1.6;
+  }
+}
+
+// ── TEMA SWITCH STİLLERİ ─────────────────────────
+.tema-switch-container {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 24px;
+}
+
+.tema-switch-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  background-color: rgba(128, 128, 128, 0.1); 
+  border-radius: 20px;
+  width: fit-content;
+
+  .tema-ikon {
+    color: var(--text-muted);
+    transition: color 2s ease;
+    
+    &.aktif {
+      color: #fbbf24;
+    }
+  }
+
+  .tema-switch-btn {
+    width: 44px;
+    height: 24px;
+    border-radius: 12px;
+    background-color: #cbd5e1;
+    border: none;
+    position: relative;
+    cursor: pointer;
+    transition: background-color 2s cubic-bezier(0.4, 0, 0.2, 1);
+    padding: 0;
+
+    .switch-top {
+      width: 18px;
+      height: 18px;
+      background-color: #ffffff;
+      border-radius: 50%;
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      transition: transform 2s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    }
+
+    &.karanlik {
+      background-color: $primary;
+      
+      .switch-top {
+        transform: translateX(20px);
+      }
+    }
+  }
+}
+
+// ── BAŞLA BUTONU ──────────────────────────────────
+.basla-btn {
+  background-color: $primary;
+  color: #ffffff;
+  border: none;
+  padding: 16px 48px;
+  border-radius: 10px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s;
+
+  &:hover {
+    background-color: $primary-dark;
+    transform: translateY(-2px);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+// ── MOBİL ─────────────────────────────────────────
+@media (max-width: 600px) {
+  .kart {
+    padding: 40px 24px;
+    margin: 16px;
+
+    h1 { font-size: 1.8rem; }
+  }
+}

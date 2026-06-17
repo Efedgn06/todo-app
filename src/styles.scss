@@ -1,0 +1,52 @@
+/* Aydınlık Mod (Varsayılan) */
+:root {
+  color-scheme: light; /* Tarayıcı elementlerini aydınlık yapar */
+  
+  --primary: #4f46e5;
+  --primary-dark: #4338ca;
+  --text-dark: #2d3748;
+  --text-light: #718096;
+  --text-muted: #a0aec0;
+  --bg: #f7f8fc;
+  --white: #ffffff;
+  --border: #e2e8f0;
+  --shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  
+  --sidebar-bg: #1e1e2e;
+  --sidebar-text: #e2e8f0;
+  --sidebar-hover: rgba(255, 255, 255, 0.06);
+}
+
+/* Karanlık Mod */
+body.dark-mode {
+  color-scheme: dark; /* Tarayıcı elementlerini karanlık yapar (Renk seçici, takvim vb.) */
+  
+  --primary: #6366f1; 
+  --primary-dark: #4f46e5;
+  --text-dark: #f8fafc; 
+  --text-light: #94a3b8;
+  --text-muted: #64748b;
+  --bg: #0f172a; 
+  --white: #1e293b; 
+  --border: #334155;
+  --shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+  
+  --sidebar-bg: #0b1120; 
+  --sidebar-text: #f8fafc;
+  --sidebar-hover: rgba(255, 255, 255, 0.1);
+}
+
+/* SADECE TEMA DEĞİŞİRKEN ÇALIŞACAK KUSURSUZ GEÇİŞ (2 SANİYE) */
+.theme-transition,
+.theme-transition *,
+.theme-transition *::before,
+.theme-transition *::after {
+  transition: background-color 2s ease, color 2s ease, border-color 2s ease, box-shadow 2s ease, fill 2s ease, stroke 2s ease !important;
+}
+
+/* Genel body ayarları */
+body {
+  background-color: var(--bg);
+  color: var(--text-dark);
+  margin: 0;
+}

@@ -1,0 +1,396 @@
+// ── DEĞİŞKENLER ──────────────────────────────────
+$primary:      var(--primary);
+$primary-dark: var(--primary-dark);
+$text-dark:    var(--text-dark);
+$text-light:   var(--text-light);
+$text-muted:   var(--text-muted);
+$bg:           var(--bg);
+$white:        var(--white);
+$radius:       12px;
+$shadow:       var(--shadow);
+
+// ── SAYFA ─────────────────────────────────────────
+.sayfa {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 40px 16px;
+  min-height: 100vh;
+  background-color: $bg;
+}
+
+// ── HEADER ────────────────────────────────────────
+.header {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 32px;
+
+  h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: $text-dark;
+  }
+}
+
+.geri-btn {
+  background: $white;
+  border: 1px solid var(--border);
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  color: $text-dark;
+  transition: all 0.2s;
+
+  &:hover { 
+    background-color: var(--border);
+  }
+}
+
+// ── YENİ KATEGORİ ────────────────────────────────
+.ekle-kart {
+  background: $white;
+  border-radius: $radius;
+  box-shadow: $shadow;
+  padding: 24px;
+  margin-bottom: 24px;
+
+  h2 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: $text-dark;
+    margin-bottom: 16px;
+  }
+}
+
+.ekle-form {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+
+  input[type="text"] {
+    flex: 1;
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 1rem;
+    color: $text-dark;
+    background: $white;
+    outline: none;
+    transition: border-color 0.2s;
+
+    &:focus { border-color: $primary; }
+  }
+
+  input[type="color"] {
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    padding: 2px;
+    background: $white;
+    transition: border-color 0.2s;
+
+    &:focus { border-color: $primary; }
+  }
+}
+
+.ekle-btn {
+  background-color: $primary;
+  color: #ffffff;
+  border: none;
+  padding: 10px 24px;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  white-space: nowrap;
+
+  &:hover { background-color: $primary-dark; }
+}
+
+// ── KATEGORİ LİSTESİ ─────────────────────────────
+.liste {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.bos-mesaj {
+  text-align: center;
+  color: $text-muted;
+  padding: 48px;
+  font-size: 1.1rem;
+}
+
+.kart {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: $white;
+  padding: 16px 20px;
+  border-radius: $radius;
+  box-shadow: $shadow;
+
+  &-sol {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+}
+
+.renk-nokta {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.kategori-ad {
+  font-size: 1rem;
+  color: $text-dark;
+  font-weight: 500;
+}
+
+// ── BUTONLAR ─────────────────────────────────────
+.kart-butonlar {
+  display: flex;
+  gap: 8px;
+}
+
+.duzenle-btn,
+.sil-btn,
+.kaydet-btn,
+.iptal-btn {
+  border: none;
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: background-color 0.2s, opacity 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Mod uyumlu şeffaf buton arka planları */
+.duzenle-btn {
+  background-color: rgba(49, 130, 206, 0.1);
+  color: #3182ce;
+  &:hover { background-color: rgba(49, 130, 206, 0.2); }
+}
+
+.sil-btn, .iptal-btn {
+  background-color: rgba(229, 62, 62, 0.1);
+  color: #e53e3e;
+  &:hover { background-color: rgba(229, 62, 62, 0.2); }
+}
+
+.kaydet-btn {
+  background-color: rgba(39, 103, 73, 0.1);
+  color: #276749;
+  &:hover { background-color: rgba(39, 103, 73, 0.2); }
+}
+
+// ── DÜZENLEME MODU ────────────────────────────────
+.duzenle-form {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  width: 100%;
+
+  input[type="text"] {
+    flex: 1;
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 1rem;
+    color: $text-dark;
+    background: $white;
+    outline: none;
+
+    &:focus { border-color: $primary; }
+  }
+
+ input[type="color"] {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    padding: 0;
+    background: transparent;
+    overflow: hidden;
+    transition: border-color 0.2s;
+
+    /* Chrome, Safari ve Edge için varsayılan beyaz iç dolguyu silme */
+    &::-webkit-color-swatch-wrapper {
+      padding: 0;
+    }
+    
+    &::-webkit-color-swatch {
+      border: none;
+      border-radius: 8px;
+    }
+    
+    /* Firefox için varsayılan iç çizgiyi silme */
+    &::-moz-color-swatch {
+      border: none;
+      border-radius: 8px;
+    }
+
+    &:focus { border-color: var(--primary); }
+  }
+}
+
+// ── MOBİL ─────────────────────────────────────────
+@media (max-width: 600px) {
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .ekle-form {
+    flex-wrap: wrap;
+    input[type="text"] { width: 100%; }
+  }
+  
+  .duzenle-form {
+    flex-wrap: wrap;
+    input[type="text"] { width: 100%; }
+  }
+}
+/* ── ONAY MODALI ───────────────────────────────── */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(4px);
+
+  z-index: 99999;
+
+  animation: fadeIn 0.2s ease;
+}
+
+.modal-kart {
+  background: $white;
+
+  width: 90%;
+  max-width: 420px;
+
+  padding: 32px;
+  border-radius: 16px;
+
+  text-align: center;
+
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+
+  animation: slideUp 0.25s ease;
+}
+
+.modal-ikon {
+  display: flex;
+  justify-content: center;
+
+  color: #e53e3e;
+
+  margin-bottom: 16px;
+}
+
+.modal-kart h3 {
+  font-size: 1.4rem;
+  font-weight: 700;
+
+  color: $text-dark;
+
+  margin-bottom: 12px;
+}
+
+.modal-kart p {
+  color: $text-light;
+
+  line-height: 1.5;
+
+  margin-bottom: 24px;
+}
+
+.modal-butonlar {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+.modal-iptal-btn {
+  padding: 10px 24px;
+
+  border-radius: 8px;
+  border: 1px solid var(--border);
+
+  background: transparent;
+  color: $text-dark;
+
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: all 0.2s ease;
+
+  &:hover {
+    background: var(--border);
+  }
+}
+
+.modal-onay-btn {
+  padding: 10px 24px;
+
+  border: none;
+  border-radius: 8px;
+
+  background: #e53e3e;
+  color: white;
+
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: all 0.2s ease;
+
+  &:hover {
+    background: #c53030;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

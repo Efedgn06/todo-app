@@ -1,0 +1,101 @@
+<div class="sayfa">
+  <div class="form-kart">
+
+    <div class="form-header">
+      <h1 style="display: flex; align-items: center; gap: 8px;">
+        <svg *ngIf="duzenlemeModu" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" width="24" height="24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.5l13.732-13.732z" />
+        </svg>
+        
+        <svg *ngIf="!duzenlemeModu" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" width="24" height="24" style="color: #4f46e5;">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+        </svg>
+        
+        {{ duzenlemeModu ? 'Görevi Düzenle' : 'Yeni Görev' }}
+      </h1>
+
+      <button class="iptal-btn" (click)="iptal()" title="Kapat">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" width="24" height="24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="alan">
+      <label>Başlık <span class="zorunlu">*</span></label>
+      <input
+        type="text"
+        [(ngModel)]="gorev.baslik"
+        [maxlength]="35"
+        placeholder="Görev başlığı girin..."
+      />
+      <span class="sayac" [class.sinira-yakin]="baslikKarakterSayisi() >= 30">
+        {{ baslikKarakterSayisi() }} / 35
+      </span>
+    </div>
+
+    <div class="alan">
+      <label>Açıklama</label>
+      <textarea
+        [(ngModel)]="gorev.aciklama"
+        [maxlength]="200"
+        placeholder="Görev açıklaması girin... (opsiyonel)"
+        rows="3"
+      ></textarea>
+      <span class="sayac" [class.sinira-yakin]="aciklamaKarakterSayisi() >= 180">
+        {{ aciklamaKarakterSayisi() }} / 200
+      </span>
+    </div>
+
+    <div class="alan">
+      <label>Kategori</label>
+      <select [(ngModel)]="gorev.kategoriId">
+        <option [ngValue]="0">Kategorisiz</option>
+        <option *ngFor="let k of kategoriler" [ngValue]="k.id">{{ k.ad }}</option>
+      </select>
+    </div>
+
+    <div class="alan">
+      <label>Öncelik</label>
+      <div class="oncelik-grup">
+        
+        <button type="button" class="oncelik-btn yuksek" [class.secili]="gorev.oncelik === 'Yüksek'" (click)="gorev.oncelik = 'Yüksek'">
+          <svg viewBox="0 0 8 8" width="8" height="8" class="nokta"><circle cx="4" cy="4" r="4" fill="currentColor"/></svg>
+          Yüksek
+        </button>
+
+        <button type="button" class="oncelik-btn orta" [class.secili]="gorev.oncelik === 'Orta'" (click)="gorev.oncelik = 'Orta'">
+          <svg viewBox="0 0 8 8" width="8" height="8" class="nokta"><circle cx="4" cy="4" r="4" fill="currentColor"/></svg>
+          Orta
+        </button>
+
+        <button type="button" class="oncelik-btn dusuk" [class.secili]="gorev.oncelik === 'Düşük'" (click)="gorev.oncelik = 'Düşük'">
+          <svg viewBox="0 0 8 8" width="8" height="8" class="nokta"><circle cx="4" cy="4" r="4" fill="currentColor"/></svg>
+          Düşük
+        </button>
+
+      </div>
+    </div>
+
+    <div class="alan">
+      <label>Bitiş Tarihi</label>
+      <input
+        type="date"
+        [(ngModel)]="gorev.tarih"
+        [min]="duzenlemeModu ? null : bugunTarihi"
+        max="2099-12-31"
+      />
+    </div>
+
+    <div class="form-footer">
+      <button class="iptal-btn-alt" (click)="iptal()">İptal</button>
+      <button
+        class="kaydet-btn"
+        (click)="kaydet()"
+        [disabled]="!gorev.baslik || !gorev.tarih">
+        {{ duzenlemeModu ? 'Güncelle' : 'Kaydet' }}
+      </button>
+    </div>
+
+  </div>
+</div>

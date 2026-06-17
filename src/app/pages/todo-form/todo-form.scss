@@ -1,0 +1,214 @@
+// ── DEĞİŞKENLER ──────────────────────────────────
+$primary:      var(--primary);
+$primary-dark: var(--primary-dark);
+$text-dark:    var(--text-dark);
+$text-light:   var(--text-light);
+$bg:           var(--bg);
+$white:        var(--white);
+$radius:       12px;
+$shadow:       var(--shadow);
+
+// ── SAYFA ─────────────────────────────────────────
+.sayfa {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+  background-color: $bg;
+  padding: 40px 16px;
+}
+
+// ── FORM KARTI ────────────────────────────────────
+.form-kart {
+  background: $white;
+  border-radius: $radius;
+  box-shadow: $shadow;
+  padding: 40px;
+  width: 100%;
+  max-width: 560px;
+}
+
+// ── HEADER ────────────────────────────────────────
+.form-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32px;
+
+  h1 {
+    font-size: 1.6rem;
+    color: $text-dark;
+    font-weight: 700;
+  }
+
+  .iptal-btn {
+    background: none;
+    border: none;
+    color: $text-light;
+    cursor: pointer;
+    padding: 6px;
+    border-radius: 6px;
+    transition: background-color 0.2s, color 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    &:hover { 
+      background-color: var(--border); 
+      color: $text-dark;
+    }
+  }
+}
+
+// ── ALANLAR ───────────────────────────────────────
+.alan {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 20px;
+
+  label {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: $text-dark;
+    margin-bottom: 6px;
+  }
+
+  input[type="text"],
+  input[type="date"],
+  select,
+  textarea {
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 1rem;
+    color: $text-dark;
+    background: $white;
+    transition: border-color 0.2s;
+    outline: none;
+
+    &:focus { border-color: $primary; }
+  }
+
+  textarea { resize: vertical; }
+}
+
+.zorunlu { color: #e53e3e; }
+
+// ── KARAKTER SAYACI ───────────────────────────────
+.sayac {
+  font-size: 0.8rem;
+  color: $text-light;
+  text-align: right;
+  margin-top: 4px;
+  transition: color 0.2s;
+
+  &.sinira-yakin { color: #e53e3e; }
+}
+
+// ── ÖNCELİK BUTONLARI ────────────────────────────
+.oncelik-grup {
+  display: flex;
+  gap: 12px;
+}
+
+.oncelik-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px;
+  border: 1px solid var(--border);
+  background-color: $white;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: $text-light;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  .nokta {
+    opacity: 0.3;
+    transition: opacity 0.2s ease;
+  }
+
+  &:hover {
+    background-color: var(--border);
+    color: $text-dark;
+    .nokta { opacity: 0.6; }
+  }
+
+  &.secili {
+    .nokta { opacity: 1; }
+
+    &.yuksek {
+      background-color: rgba(220, 38, 38, 0.1);
+      border-color: #ef4444;
+      color: #dc2626;
+    }
+    
+    &.orta {
+      background-color: rgba(217, 119, 6, 0.1);
+      border-color: #f59e0b;
+      color: #d97706;
+    }
+    
+    &.dusuk {
+      background-color: rgba(22, 163, 74, 0.1);
+      border-color: #22c55e;
+      color: #16a34a;
+    }
+  }
+}
+
+// ── FOOTER ────────────────────────────────────────
+.form-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+.kaydet-btn {
+  background-color: var(--text-muted); 
+  color: #ffffff;
+  border: none;
+  padding: 12px 32px;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+
+  &:not(:disabled) {
+    background-color: $primary;
+  }
+
+  &:hover:not(:disabled) { background-color: $primary-dark; }
+
+  &:disabled {
+    background-color: var(--border);
+    color: var(--text-muted);
+    cursor: not-allowed;
+  }
+}
+
+.iptal-btn-alt {
+  background-color: var(--border);
+  color: $text-dark;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s;
+
+  &:hover { opacity: 0.8; }
+}
+
+// ── MOBİL ─────────────────────────────────────────
+@media (max-width: 600px) {
+  .form-kart { padding: 24px 16px; }
+  .oncelik-grup { flex-direction: column; }
+}
